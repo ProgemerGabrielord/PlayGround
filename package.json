@@ -1,0 +1,12 @@
+{
+  "name": "waveform-studio",
+  "version": "1.0.0",
+  "description": "A complete audio editor that runs entirely in the browser (Web Audio API, no dependencies).",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8080 --directory audio-editor",
+    "test": "node --test audio-editor/test/dsp.test.js audio-editor/test/effects.test.js",
+    "test:e2e": "node audio-editor/test/e2e.js"
+  }
+}

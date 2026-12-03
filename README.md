@@ -16,3 +16,15 @@
 - 👤 [Explore the creator's projects](https://go.ondev.store/ProgemerGabrielord).
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 <!-- omgithub:readme:end -->
+
+## 🎧 Waveform Studio — in-browser audio editor
+
+A full audio editor lives in [`audio-editor/`](audio-editor/): waveform & spectrogram views, unlimited undo, cut/copy/paste, recording, 25+ effects (EQ, compressor, limiter, reverb, noise reduction, pitch & tempo…) and WAV export — all client-side, zero dependencies.
+
+```bash
+npm start     # → http://localhost:8080
+npm test      # DSP / WAV / effects unit tests
+```
+
+See [`audio-editor/README.md`](audio-editor/README.md) for the feature list and architecture.
+
