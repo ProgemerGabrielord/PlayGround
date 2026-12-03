@@ -1,4 +1,4 @@
-# Waveform Studio — desktop app
+# Wavy — desktop app
 
 Electron wrapper around the editor in `../audio-editor`. The web code is copied into `app/` at build time, so there is one editor codebase.
 

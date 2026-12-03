@@ -1,4 +1,4 @@
-# Waveform Studio
+# Wavy
 
 A complete audio editor that runs **entirely in your browser** — no server, no uploads, no build step, no runtime dependencies.
 

@@ -1,5 +1,5 @@
 {
-  "name": "waveform-studio",
+  "name": "wavy",
   "version": "1.0.0",
   "description": "A complete audio editor that runs entirely in the browser (Web Audio API, no dependencies).",
   "private": true,

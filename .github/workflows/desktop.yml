@@ -37,6 +37,6 @@ jobs:
         run: npm run dist
       - uses: actions/upload-artifact@v4
         with:
-          name: waveform-studio-${{ runner.os }}
+          name: wavy-${{ runner.os }}
           path: desktop/release/*.{AppImage,deb,exe,dmg,zip}
           if-no-files-found: error

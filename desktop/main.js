@@ -15,7 +15,7 @@ function createWindow() {
     height: 860,
     minWidth: 760,
     minHeight: 520,
-    title: 'Waveform Studio',
+    title: 'Wavy',
     backgroundColor: '#12141a',
     show: false,
     autoHideMenuBar: true,
@@ -72,7 +72,7 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionCheckHandler((wc, permission) => permission === 'media');
 
   if (!fs.existsSync(path.join(appRoot, 'index.html'))) {
-    dialog.showErrorBox('Waveform Studio', 'The editor files are missing. Reinstall the app.');
+    dialog.showErrorBox('Wavy', 'The editor files are missing. Reinstall the app.');
     app.quit(); return;
   }
   createWindow();

@@ -17,7 +17,7 @@
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 <!-- omgithub:readme:end -->
 
-## 🎧 Waveform Studio — in-browser audio editor
+## 🎧 Wavy — in-browser audio editor
 
 A full audio editor lives in [`audio-editor/`](audio-editor/): waveform & spectrogram views, unlimited undo, cut/copy/paste, recording, 25+ effects (EQ, compressor, limiter, reverb, noise reduction, pitch & tempo…) and WAV export — all client-side, zero dependencies.
 

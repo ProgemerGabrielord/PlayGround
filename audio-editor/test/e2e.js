@@ -45,7 +45,7 @@ async function step(name, fn) { try { await fn(); results.push(['ok', name]); co
   const setNum = async (label, v) => { const row = page.locator('.modal .row', { hasText: label }); const i = row.locator('input.num'); await i.fill(String(v)); };
 
   await page.goto(url);
-  console.log('Waveform Studio e2e');
+  console.log('Wavy e2e');
 
   await step('starts empty with the welcome card and disabled editing tools', async () => {
     await page.waitForSelector('#empty:not([hidden])');

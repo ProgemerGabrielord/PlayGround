@@ -1,4 +1,4 @@
-/* Waveform Studio — main controller: state, history, editing commands, playback, I/O, menus, shortcuts. */
+/* Wavy — main controller: state, history, editing commands, playback, I/O, menus, shortcuts. */
 (function () {
   'use strict';
   const D = DSP, E = Effects, W = WavIO, el = UI.el, $ = (id) => document.getElementById(id);
@@ -295,7 +295,7 @@
   function renderFileInfo() {
     const ch = state.doc.channels.length;
     $('fileinfo').textContent = hasAudio() ? `${state.fileName || 'Untitled'} · ${rate()} Hz · ${ch === 1 ? 'mono' : ch === 2 ? 'stereo' : ch + ' ch'} · ${UI.fmtTime(total() / rate(), false)}${dirty() ? ' •' : ''}` : '';
-    document.title = (hasAudio() ? (state.fileName || 'Untitled') + (dirty() ? ' •' : '') + ' — ' : '') + 'Waveform Studio';
+    document.title = (hasAudio() ? (state.fileName || 'Untitled') + (dirty() ? ' •' : '') + ' — ' : '') + 'Wavy';
     $('stMem').textContent = hasAudio() ? `History ${(historyBytes() / 1048576).toFixed(0)} MB` : '';
     $('empty').hidden = hasAudio();
   }
@@ -597,7 +597,7 @@
     buttons: [{ label: 'Close', primary: true, onClick: (d) => d.close() }] });
   }
   function aboutDialog() {
-    UI.dialog({ title: 'Waveform Studio', body: el('div', { class: 'modal-body' },
+    UI.dialog({ title: 'Wavy', body: el('div', { class: 'modal-body' },
       el('p', null, 'A complete audio editor that runs entirely in your browser — no uploads, no accounts, no dependencies.'),
       el('p', null, 'Editing with unlimited undo, 25+ effects (EQ, compressor, limiter, gate, reverb, echo, chorus, flanger, distortion, time-stretch, pitch shift, noise reduction…), spectrogram, markers, recording, and WAV export (16/24/32-bit).'),
       el('p', null, 'Edits are non-destructive until you export: use the History panel to jump back to any earlier state.')),

@@ -1,9 +1,9 @@
 {
-  "name": "waveform-studio",
-  "productName": "Waveform Studio",
+  "name": "wavy",
+  "productName": "Wavy",
   "version": "1.0.0",
   "description": "Audio editor that runs on your computer. Nothing is uploaded.",
-  "author": "Waveform Studio contributors",
+  "author": "Wavy contributors",
   "license": "MIT",
   "private": true,
   "main": "main.js",
@@ -21,8 +21,8 @@
     "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "dev.waveformstudio.app",
-    "productName": "Waveform Studio",
+    "appId": "dev.wavy.app",
+    "productName": "Wavy",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -41,7 +41,7 @@
         "deb"
       ],
       "category": "AudioVideo",
-      "maintainer": "Waveform Studio"
+      "maintainer": "Wavy"
     },
     "win": {
       "target": [
@@ -62,7 +62,7 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Waveform Studio"
+      "shortcutName": "Wavy"
     },
     "mac": {
       "target": [
