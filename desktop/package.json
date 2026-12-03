@@ -1,0 +1,81 @@
+{
+  "name": "waveform-studio",
+  "productName": "Waveform Studio",
+  "version": "1.0.0",
+  "description": "Audio editor that runs on your computer. Nothing is uploaded.",
+  "author": "Waveform Studio contributors",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "prepare-app": "node scripts/copy-app.js",
+    "start": "npm run prepare-app && electron .",
+    "dist": "npm run prepare-app && electron-builder --publish never",
+    "dist:linux": "npm run prepare-app && electron-builder --linux --publish never",
+    "dist:win": "npm run prepare-app && electron-builder --win --publish never",
+    "dist:mac": "npm run prepare-app && electron-builder --mac --publish never",
+    "test": "npm run prepare-app >/dev/null && node scripts/smoke-test.js"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "dev.waveformstudio.app",
+    "productName": "Waveform Studio",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "!**/*.map"
+    ],
+    "asar": true,
+    "icon": "build/icon.png",
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "AudioVideo",
+      "maintainer": "Waveform Studio"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Waveform Studio"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.music",
+      "identity": null
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ProgemerGabrielord/PlayGround.git",
+    "directory": "desktop"
+  }
+}
