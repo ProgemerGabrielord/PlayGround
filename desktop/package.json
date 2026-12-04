@@ -14,7 +14,7 @@
     "dist:linux": "npm run prepare-app && electron-builder --linux --publish never",
     "dist:win": "npm run prepare-app && electron-builder --win --publish never",
     "dist:mac": "npm run prepare-app && electron-builder --mac --publish never",
-    "test": "node scripts/copy-app.js && node scripts/smoke-test.js"
+    "test": "npm run prepare-app >/dev/null && node scripts/smoke-test.js"
   },
   "devDependencies": {
     "electron": "^45.6.1",
