@@ -12,5 +12,9 @@ const r = spawnSync(electron, [...(asRoot ? ['--no-sandbox'] : []), '.'], {
 });
 const out = (r.stdout || '') + (r.stderr || '');
 console.log(out.split('\n').filter((l) => !/dbus|gpu|Fontconfig|libva|ATK/i.test(l)).join('\n'));
-if (r.status !== 0 || !/editor loaded, no errors/.test(out)) { console.error('smoke test FAILED'); process.exit(1); }
+if (r.status !== 0 || !/editor loaded, no errors/.test(out)) {
+  console.error('smoke test FAILED, exit status', r.status, r.signal || '');
+  console.error('--- last output (unfiltered) ---\n' + out.split('\n').slice(-60).join('\n'));
+  process.exit(1);
+}
 console.log('smoke test passed');

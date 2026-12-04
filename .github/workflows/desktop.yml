@@ -38,5 +38,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: wavy-${{ runner.os }}
-          path: desktop/release/*.{AppImage,deb,exe,dmg,zip}
+          path: |
+            desktop/release/*.AppImage
+            desktop/release/*.deb
+            desktop/release/*.exe
+            desktop/release/*.dmg
+            desktop/release/*.zip
           if-no-files-found: error
