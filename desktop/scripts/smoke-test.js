@@ -2,8 +2,9 @@
 const { spawnSync } = require('child_process');
 const path = require('path');
 const electron = require('electron');
-// Chromium refuses to start as root unless the sandbox is off. Only CI containers do this; users never run as root.
-const asRoot = typeof process.getuid === 'function' && process.getuid() === 0;
+// Test runs only (CI runners and root containers): Chromium's sandbox needs setup that a CI runner lacks.
+// The shipped app always keeps the sandbox on.
+const asRoot = (typeof process.getuid === 'function' && process.getuid() === 0) || !!process.env.CI;
 const r = spawnSync(electron, [...(asRoot ? ['--no-sandbox'] : []), '.'], {
   cwd: path.join(__dirname, '..'),
   env: { ...process.env, WS_SMOKE_TEST: '1' },
