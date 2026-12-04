@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavy — Audio Editor</title>
+<meta name="description" content="A complete in-browser audio editor: record, cut, copy, paste, fade, EQ, compress, reverb, noise reduction, pitch and tempo, spectrogram, export to WAV. Everything runs locally.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2314161a'/%3E%3Cpath d='M4 12h2M8 7v10M12 4v16M16 8v8M20 11v2' stroke='%235eead4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 12h2M8 7v10M12 4v16M16 8v8M20 11v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Wavy</span></div>
+  <nav id="menubar" aria-label="Main menu"></nav>
+  <div class="grow"></div>
+  <div id="fileinfo" title="Current file"></div>
+</header>
+
+<div id="toolbar" role="toolbar" aria-label="Tools">
+  <div class="group" aria-label="Transport">
+    <button class="tb" data-cmd="toStart" data-icon="skipStart" title="Go to start (Home)"></button>
+    <button class="tb" id="btnPlay" data-cmd="playPause" data-icon="play" title="Play / Pause (Space)"></button>
+    <button class="tb" data-cmd="stop" data-icon="stop" title="Stop (S)"></button>
+    <button class="tb" data-cmd="toEnd" data-icon="skipEnd" title="Go to end (End)"></button>
+    <button class="tb toggle" id="btnLoop" data-cmd="loop" data-icon="loop" title="Loop (L)"></button>
+    <button class="tb rec" id="btnRec" data-cmd="record" data-icon="record" title="Record (R)"></button>
+  </div>
+  <div class="group" aria-label="Edit">
+    <button class="tb" data-cmd="undo" data-icon="undo" title="Undo (Ctrl+Z)"></button>
+    <button class="tb" data-cmd="redo" data-icon="redo" title="Redo (Ctrl+Shift+Z)"></button>
+    <button class="tb" data-cmd="cut" data-icon="cut" title="Cut (Ctrl+X)"></button>
+    <button class="tb" data-cmd="copy" data-icon="copy" title="Copy (Ctrl+C)"></button>
+    <button class="tb" data-cmd="paste" data-icon="paste" title="Paste (Ctrl+V)"></button>
+    <button class="tb" data-cmd="trim" data-icon="trim" title="Trim to selection (Alt+T)"></button>
+    <button class="tb" data-cmd="silence" data-icon="silence" title="Silence selection (Alt+S)"></button>
+  </div>
+  <div class="group" aria-label="View">
+    <button class="tb" data-cmd="zoomIn" data-icon="zoomIn" title="Zoom in (+)"></button>
+    <button class="tb" data-cmd="zoomOut" data-icon="zoomOut" title="Zoom out (−)"></button>
+    <button class="tb" data-cmd="zoomSel" data-icon="zoomSel" title="Zoom to selection (Z)"></button>
+    <button class="tb" data-cmd="zoomFit" data-icon="zoomFit" title="Fit project (F)"></button>
+    <button class="tb" data-cmd="vzoomUp" data-icon="ampUp" title="Taller waveform (Alt+wheel)"></button>
+    <button class="tb" data-cmd="vzoomDown" data-icon="ampDown" title="Shorter waveform"></button>
+    <button class="tb toggle" id="btnSpec" data-cmd="toggleSpec" data-icon="spectro" title="Waveform / Spectrogram (G)"></button>
+    <button class="tb" data-cmd="addMarker" data-icon="marker" title="Add marker (M)"></button>
+  </div>
+  <div class="group grow-group">
+    <div id="clock" aria-live="off" title="Playhead / cursor position">0:00.000</div>
+    <div id="meter" title="Output level"><canvas id="meterCanvas" width="120" height="28"></canvas></div>
+    <label class="vol" title="Volume"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8a5 5 0 010 8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><input id="volume" type="range" min="0" max="1.5" step="0.01" value="1" aria-label="Volume"></label>
+  </div>
+</div>
+
+<main id="stage">
+  <section id="viewcol">
+    <div id="wrap">
+      <div id="rulerbox"><canvas id="ruler"></canvas></div>
+      <div id="canvasbox"><canvas id="wave"></canvas><canvas id="overlay"></canvas></div>
+      <div id="scroll"><div id="thumb"></div></div>
+      <div id="empty" hidden>
+        <div class="card">
+          <h1>Drop an audio file here</h1>
+          <p>WAV, MP3, OGG, FLAC, M4A, WebM — anything your browser can decode. Nothing is uploaded; all editing happens on your device.</p>
+          <div class="actions">
+            <button class="btn primary" data-cmd="open">Open file…</button>
+            <button class="btn" data-cmd="record">● Record</button>
+            <button class="btn" data-cmd="demo">Load demo clip</button>
+          </div>
+          <p class="hint">Tip: <kbd>Space</kbd> play · drag to select · <kbd>Ctrl</kbd>+wheel zoom · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <aside id="side" aria-label="Details">
+    <section class="panel" id="pSel"><h3>Selection</h3>
+      <div class="kv"><label for="selStart">Start</label><input id="selStart" type="text" spellcheck="false" autocomplete="off"></div>
+      <div class="kv"><label for="selEnd">End</label><input id="selEnd" type="text" spellcheck="false" autocomplete="off"></div>
+      <div class="kv"><label for="selLen">Length</label><input id="selLen" type="text" spellcheck="false" autocomplete="off"></div>
+      <div class="kv ro"><span>Peak</span><b id="lvPeak">—</b></div>
+      <div class="kv ro"><span>RMS</span><b id="lvRms">—</b></div>
+      <label class="check"><input type="checkbox" id="optSnap"> Snap edges to zero-crossings</label>
+      <label class="check"><input type="checkbox" id="optFollow" checked> Follow playhead</label>
+    </section>
+    <section class="panel" id="pSpec"><h3>Spectrum</h3><canvas id="specCanvas" width="260" height="90"></canvas></section>
+    <section class="panel" id="pMarkers"><h3>Markers</h3><ul id="markerList" class="list"></ul><p class="muted" id="markerEmpty">Press <kbd>M</kbd> to drop a marker at the cursor.</p></section>
+    <section class="panel grow" id="pHist"><h3>History</h3><ol id="histList" class="list"></ol></section>
+  </aside>
+</main>
+
+<footer id="statusbar"><span id="stInfo">Ready</span><span class="grow"></span><span id="stMem"></span></footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="busy" hidden><div class="spin"></div><span>Working…</span></div>
+<div id="dropveil" hidden><div>Drop to open</div></div>
+<input id="fileInput" type="file" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a,.aac,.opus,.webm" hidden>
+
+<script src="js/wav.js"></script>
+<script src="js/dsp.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/view.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

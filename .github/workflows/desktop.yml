@@ -1,0 +1,42 @@
+name: Desktop app
+
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', 'audio-editor/**', '.github/workflows/desktop.yml']
+  pull_request:
+    paths: ['desktop/**', 'audio-editor/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Smoke test (Linux needs a virtual display)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a npm test
+      - name: Smoke test
+        if: runner.os != 'Linux'
+        run: npm test
+      - name: Build installers
+        run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wavy-${{ runner.os }}
+          path: desktop/release/*.{AppImage,deb,exe,dmg,zip}
+          if-no-files-found: error

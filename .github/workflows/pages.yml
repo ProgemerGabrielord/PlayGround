@@ -1,0 +1,38 @@
+# Publishes the web version of the editor to GitHub Pages (https, so the microphone works).
+name: Web app (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths: ['audio-editor/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare site (editor files only, no tests)
+        run: |
+          mkdir site
+          cp -r audio-editor/index.html audio-editor/css audio-editor/js site/
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
