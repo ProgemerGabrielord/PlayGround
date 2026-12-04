@@ -41,7 +41,8 @@
         "deb"
       ],
       "category": "AudioVideo",
-      "maintainer": "Wavy"
+      "maintainer": "Wavy",
+      "artifactName": "Wavy-${version}-${arch}.${ext}"
     },
     "win": {
       "target": [
@@ -57,12 +58,14 @@
             "x64"
           ]
         }
-      ]
+      ],
+      "artifactName": "Wavy-${version}-${arch}-${os}.${ext}"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Wavy"
+      "shortcutName": "Wavy",
+      "artifactName": "Wavy-${version}-Setup.${ext}"
     },
     "mac": {
       "target": [
@@ -70,7 +73,11 @@
         "zip"
       ],
       "category": "public.app-category.music",
-      "identity": null
+      "identity": null,
+      "artifactName": "Wavy-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Wavy-${version}-portable.${ext}"
     }
   },
   "repository": {
